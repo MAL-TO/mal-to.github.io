@@ -652,7 +652,7 @@
   // Shared helpers for MALTALKS and workshop pages
   var SERIES = {
     maltalks: { list: "maltalks.html", back: "All MALTALKS", nav: "Other MALTALKS", poster: true },
-    workshop: { list: "workshops.html", back: "All workshops", nav: "Other workshops", poster: false },
+    workshop: { list: "workshops.html", back: "All workshops", nav: "Other workshops", poster: false, guest: "Taught by" },
     conference: { list: "conferences.html", back: "All conferences", nav: "Other conferences", poster: false, label: "Conference", guest: "Presented by" }
   };
   function fullTitle(e) { return (e.num ? "MALTALKS " + e.num + " — " : "") + e.title; }

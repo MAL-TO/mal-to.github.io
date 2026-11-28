@@ -451,6 +451,24 @@ window.MALTO = {
        photos: gallery on the workshop's own page
        upcoming: true → listed under "Upcoming workshops", no page, not counted in stats */
     {
+      type: "workshop", id: "workshop-2026-11-21", page: "workshop-2026-11-21.html",
+      title: "Workshop November 2026 #2: Transformer Architectures",
+      date: "2026-11-21", dateLabel: "21 November 2026", time: "10:00–13:00", place: "Aula 13, PoliTO",
+      speaker: "Andrea Lolli · Timofei Khudonogov",
+      text: "The second session of our November 2026 workshop series focused on Transformer architectures. Andrea and Timofei walked participants through tokens, embeddings, self-attention and the structure of a Transformer block, and explained the differences between encoder, decoder and encoder-decoder models such as BERT, GPT and T5. In the hands-on part, participants built an attention module in PyTorch and explored the attention maps of a pretrained model.",
+      cover: "assets/img/events/workshop-2026-11-21/cover.jpg",
+      photos: ["assets/img/events/workshop-2026-11-21/photo-1.jpg", "assets/img/events/workshop-2026-11-21/photo-2.jpg", "assets/img/events/workshop-2026-11-21/photo-3.jpg"]
+    },
+    {
+      type: "workshop", id: "workshop-2026-11-14", page: "workshop-2026-11-14.html",
+      title: "Workshop November 2026 #1: Deep Learning Fundamentals",
+      date: "2026-11-14", dateLabel: "14 November 2026", time: "10:00–13:00", place: "Aula 13, PoliTO",
+      speaker: "Andrea Lolli · Matin Salami",
+      text: "The first session of our November 2026 workshop series introduced the fundamentals of deep learning. Andrea explained how a neural network learns, from single neurons and multilayer perceptrons to loss functions, gradient descent and the idea behind backpropagation. Matin then introduced convolutional neural networks, showing how an architecture that matches the structure of the data needs far fewer parameters. In the hands-on part, participants trained an MLP and a CNN on Fashion-MNIST and compared the two.",
+      cover: "assets/img/events/workshop-2026-11-14/cover.jpg",
+      photos: ["assets/img/events/workshop-2026-11-14/photo-1.jpg", "assets/img/events/workshop-2026-11-14/photo-2.jpg", "assets/img/events/workshop-2026-11-14/photo-3.jpg"]
+    },
+    {
       type: "workshop", id: "workshop-2025-10", page: "workshop-2025-10.html",
       title: "MALTO Workshop October 2025",
       date: "2025-10-04", dateLabel: "4 & 11 October 2025", time: "9:00–13:00", place: "Aula 29, PoliTO",
@@ -465,18 +483,6 @@ window.MALTO = {
       text: "The first edition of MALTO’s Machine Learning Workshop Series introduced students to data exploration, classification, regression and clustering through two interactive, hands-on sessions. Designed for beginners with basic Python knowledge, the series offered a practical starting point for exploring Machine Learning, with no previous ML experience required.",
       cover: "",
       photos: []
-    },
-    {
-      type: "workshop", upcoming: true,
-      title: "Deep Learning Fundamentals",
-      date: "2026-11-14", time: "10:00–13:00", place: "Aula 13, PoliTO",
-      text: "An introduction to neural networks, covering multilayer perceptrons, loss functions, gradient descent, backpropagation and convolutional neural networks. Participants will use PyTorch to train and compare models on the Fashion-MNIST dataset."
-    },
-    {
-      type: "workshop", upcoming: true,
-      title: "Transformer Architectures",
-      date: "2026-11-21", time: "10:00–13:00", place: "Aula 13, PoliTO",
-      text: "An exploration of tokens, embeddings, self-attention and Transformer architectures, with examples from BERT, GPT and T5. Participants will implement an attention module in PyTorch and examine attention maps from pretrained models."
     },
     {
       type: "workshop", upcoming: true,
