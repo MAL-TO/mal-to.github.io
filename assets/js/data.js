@@ -486,7 +486,7 @@ window.MALTO = {
     },
     {
       type: "workshop", upcoming: true,
-      title: "LLMs and VLMs",
+      title: "Workshop November 2026 #3: LLMs and VLMs",
       date: "2026-11-28", time: "10:00–13:00", place: "Aula 13, PoliTO",
       text: "An overview of Large Language Models and Vision-Language Models, from pretraining to alignment. Hands-on activities will include generating text with GPT-2, training a nanoGPT model and experimenting with an open-source vision-language model."
     }
