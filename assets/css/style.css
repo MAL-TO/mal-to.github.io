@@ -1066,3 +1066,10 @@ a.event--link:hover .tint::after { opacity: 0.7; }
 .person__links { display: flex; gap: 6px; flex: none; margin: -6px -6px 0 0; }
 .person__links .person__in { margin: 0; }
 .talk__text strong { color: var(--text); font-weight: 600; }
+
+/* Upcoming hackathon: event facts box + subtitle */
+.hack-sub { margin-top: 14px; font-size: clamp(17px, 1.6vw, 20px); color: var(--text); }
+.hack-facts dl { display: grid; gap: 14px; margin: 18px 0 24px; }
+.hack-facts dl > div { display: grid; gap: 3px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.hack-facts dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+.hack-facts dd { margin: 0; font-size: 15px; color: var(--text); }

@@ -442,6 +442,22 @@
       stagger(r, ".result", 80);
     }
 
+    // upcoming event (hero badge): next upcoming hackathon, otherwise next upcoming event
+    var ue = $("#upcoming-event");
+    if (ue) {
+      var nextH = (D.hackathons || []).filter(isUpcoming).sort(function (a, b) { return a.start.localeCompare(b.start); })[0];
+      var nextE = D.events.filter(isUpcoming).sort(function (a, b) { return a.date.localeCompare(b.date); })[0];
+      if (nextH) {
+        $(".v", ue).textContent = nextH.title;
+        $(".s", ue).textContent = "Hackathon · " + nextH.dateLabel + (nextH.place ? " · " + nextH.place : "") + (nextH.partner ? " · in collaboration with " + nextH.partner : "");
+        ue.setAttribute("href", nextH.page);
+      } else if (nextE) {
+        $(".v", ue).textContent = nextE.title;
+        $(".s", ue).textContent = fmtDate(nextE.date) + (nextE.place ? " · " + nextE.place : "");
+        ue.setAttribute("href", nextE.type === "workshop" ? "workshops.html" : (nextE.page || "maltalks.html"));
+      } else { ue.remove(); }
+    }
+
     // latest event (hero badge)
     var le = $("#latest-event");
     if (le) {
@@ -847,14 +863,21 @@
     return [s.participants ? s.participants + " participants" : "", s.submissions ? s.submissions + " submissions" : ""].filter(Boolean).join(" · ");
   }
 
+  var TODAY = new Date().toISOString().slice(0, 10);
+  function isUpcoming(x) { return !!x.upcoming && (x.end || x.start || x.date || "") >= TODAY; }
+  function hackTag(h) {
+    return isUpcoming(h) ? '<span class="tag tag--green">Upcoming</span>' : '<span class="tag tag--blue">' + esc(h.platform || "Kaggle") + "</span>";
+  }
+
   function hackCard(h) {
     return '<a class="hack-card" href="' + esc(h.page) + '">' +
-      '<div class="hack-card__top">' + hackIcon(h) + '<span class="tag tag--blue">Kaggle</span></div>' +
+      '<div class="hack-card__top">' + hackIcon(h) + hackTag(h) + "</div>" +
       '<div class="hack-card__body">' +
-        '<div class="event__date"><span>' + icon("cal") + esc(h.dateLabel) + "</span></div>" +
+        '<div class="event__date"><span>' + icon("cal") + esc(h.dateLabel) + "</span>" + (h.place ? "<span>" + icon("pin") + esc(h.place) + "</span>" : "") + "</div>" +
         "<h3>" + esc(h.title) + "</h3>" +
         "<p>" + esc(h.tagline) + "</p>" +
         (hackStatsLine(h) ? '<div class="hack-card__stats">' + icon("users") + "<span>" + esc(hackStatsLine(h)) + "</span></div>" : "") +
+        (h.partner ? "<div>" + partnerTag(h) + "</div>" : "") +
         '<span class="text-link">View hackathon ' + icon("arrow") + "</span>" +
       "</div></a>";
   }
@@ -887,21 +910,36 @@
         (p.score ? '<span class="podium__score">' + esc(p.score) + "</span>" : "") + "</li>";
     }).join("");
 
+    var facts = [
+      ["Date", h.dateLabel], ["Time", h.time], ["Place", [h.place, h.address].filter(Boolean).join(" · ")],
+      ["Organised by", h.organisers], ["In collaboration with", h.partner], ["Teams", h.teams], ["Price", h.price]
+    ].filter(function (x) { return x[1]; });
+    var factsBox = (!podium && h.platform) ? '<aside class="podium hack-facts reveal" style="--d:100ms" aria-labelledby="facts-title">' +
+        '<span class="eyebrow" id="facts-title">Good to know</span>' +
+        "<dl>" + facts.map(function (x) { return "<div><dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd></div>"; }).join("") + "</dl>" +
+        '<a class="btn"' + ext(h.url) + ">" + esc(h.cta || "Register") + " " + icon("arrowUR") + "</a>" +
+      "</aside>" : "";
+
     el.innerHTML =
       '<section class="page-hero talk-hero"><div class="container">' +
         '<a class="text-link back-link reveal" href="hackathons.html">' + icon("arrow", "flip") + "All hackathons</a>" +
         '<div class="hack-hero reveal" style="--d:60ms">' + hackIcon(h, "hack-icon--lg") +
-          '<div><span class="eyebrow">MALTO Hackathon</span><h1>' + esc(h.title) + "</h1></div></div>" +
+          '<div><span class="eyebrow">' + (isUpcoming(h) ? "Upcoming hackathon" : "MALTO Hackathon") + "</span><h1>" + esc(h.title) + "</h1></div></div>" +
+        (h.fullTitle && h.fullTitle !== h.title && h.platform ? '<p class="hack-sub reveal" style="--d:90ms">' + esc(h.fullTitle) + "</p>" : "") +
         '<p class="lead reveal" style="--d:120ms">' + esc(h.tagline) + "</p>" +
-        '<div class="event__date talk-meta reveal" style="--d:150ms"><span>' + icon("cal") + esc(h.dateLabel) + "</span><span>" + icon("code") + "Kaggle Community Competition</span></div>" +
-        '<div class="reveal" style="--d:180ms"><a class="btn"' + ext(h.url) + ">Open on Kaggle " + icon("arrowUR") + "</a></div>" +
+        '<div class="event__date talk-meta reveal" style="--d:150ms"><span>' + icon("cal") + esc(h.dateLabel) + "</span>" +
+          (h.platform
+            ? (h.time ? "<span>" + icon("clock") + esc(h.time) + "</span>" : "") + (h.place ? "<span>" + icon("pin") + esc(h.place) + "</span>" : "")
+            : "<span>" + icon("code") + "Kaggle Community Competition</span>") + "</div>" +
+        (h.partner ? '<div class="reveal" style="--d:165ms">' + partnerTag(h) + "</div>" : "") +
+        '<div class="reveal" style="--d:180ms"><a class="btn"' + ext(h.url) + ">" + esc(h.cta || "Open on Kaggle") + " " + icon("arrowUR") + "</a></div>" +
       "</div></section>" +
 
       (stats ? '<section class="section section--tight"><div class="container"><h2 class="sr-only">Participation</h2><div class="stats stats--3">' + stats + "</div></div></section>" : "") +
 
       '<section class="section section--line"><div class="container hack-detail">' +
         '<div class="hack-detail__desc reveal">' +
-          '<span class="eyebrow">The challenge</span>' +
+          '<span class="eyebrow">' + (h.platform ? "About the event" : "The challenge") + "</span>" +
           (h.description || []).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") +
         "</div>" +
         (podium ? '<aside class="podium reveal" style="--d:100ms" aria-labelledby="podium-title">' +
@@ -909,7 +947,7 @@
           (h.metric ? '<p class="podium__metric">' + esc(h.metric) + "</p>" : "") +
           '<ol class="podium__list">' + podium + "</ol>" +
           '<a class="text-link"' + ext(h.url + "/leaderboard") + ">Full leaderboard " + icon("arrowUR") + "</a>" +
-        "</aside>" : "") +
+        "</aside>" : factsBox) +
       "</div></section>" +
 
       ((prev || next) ? '<section class="section section--tight"><div class="container"><nav class="talk-nav" aria-label="Other hackathons">' +
