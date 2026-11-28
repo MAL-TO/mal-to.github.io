@@ -506,15 +506,15 @@ window.MALTO = {
       tagline: "Small models, big impact: build real-world applications powered by lightweight LLMs and computer vision.",
       start: "2026-12-05", end: "2026-12-05", dateLabel: "5 December 2026", time: "10:00–17:30",
       place: "Aula 29, PoliTO", address: "Corso Castelfidardo 39, Torino",
-      organisers: "MALTO and IEEE-HKN Mu Nu Chapter", partner: "Focoos AI",
+      organisers: "MALTO", partner: "HKN PoliTO and Focoos AI",
       price: "Free", teams: "Teams of 3 (solo sign-ups are matched into teams)",
       url: "https://www.eventbrite.it/e/callme-champ-the-hackathon-on-ai-in-small-spaces-tickets-2005006497407",
       cta: "Register on Eventbrite",
       description: [
-        "CaLLMe Champ is a full-day coding, innovation and networking challenge organised by MALTO and the IEEE-HKN Mu Nu Chapter, in collaboration with Focoos AI. The theme is AI in small spaces: bringing lightweight language and vision models out of the data centre and into the real world.",
+        "CaLLMe Champ is a full-day coding, innovation and networking challenge organised by MALTO in collaboration with HKN PoliTO and Focoos AI. The theme is AI in small spaces: bringing lightweight language and vision models out of the data centre and into the real world.",
         "The day opens with a keynote by Fabio Cermelli, CTO and Co-founder of Focoos AI, on how machines learn to see, understand and talk about the real world. Right after, teams of three build working applications powered by small LLMs and computer vision, tackling real-world problems in three tracks: Sustainability, Learning & Studying, and Health & Well-being.",
         "You can register as a full team of three or on your own: solo participants are matched into balanced teams in advance and meet their teammates at the welcome session at 10:00. No powerful computer is needed. Running models locally on your own machine earns bonus points, and a ready-to-use Google Colab environment is available for everyone else.",
-        "Mentors from Focoos AI, IEEE-HKN and MALTO support the teams throughout the day, up to the final pitch in front of the jury, with prizes for the winning teams. Participation is free."
+        "Mentors from Focoos AI, HKN PoliTO and MALTO support the teams throughout the day, up to the final pitch in front of the jury, with prizes for the winning teams. Participation is free."
       ]
     },
     {
